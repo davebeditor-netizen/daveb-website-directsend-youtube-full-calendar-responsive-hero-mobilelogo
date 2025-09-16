@@ -1,0 +1,83 @@
+body{color:white;background:black;} .neon-border{border:2px solid cyan;} .equalizer{display:inline-flex;gap:4px;} .equalizer span{width:6px;height:16px;background:cyan;animation:bounce 1s infinite ease-in-out;} @keyframes bounce{0%,100%{transform:scaleY(.4);}50%{transform:scaleY(1.2);}} .qr-neon{box-shadow:0 0 8px cyan;}
+
+/* Responsive Google Calendar iframe */
+.cal-embed { height: 70vh; max-height: 800px; min-height: 420px; width: 100%; }
+@media (max-width: 1024px) { .cal-embed { height: 65vh; } }
+@media (max-width: 768px)  { .cal-embed { height: 60vh; } }
+@media (max-width: 640px)  { .cal-embed { height: 55vh; min-height: 360px; } }
+
+
+/* ===== HERO responsive layout ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding: 40px 20px;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: end;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hero-media { order: -1; } /* show above headline on mobile */
+.hero-copy { order: 0; }
+
+@media (min-width: 768px) {
+  .hero { padding: 80px 24px; }
+  .hero-inner {
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+  }
+  .hero-media { order: 0; } /* on desktop, show on right */
+  .hero-copy { order: 0; }
+}
+
+.hero-video-wrap {
+  position: relative;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hero-video {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 38vw, 520px);
+  object-fit: cover;
+  opacity: 0.4;
+}
+.hero-watermark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 60%;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hero-logo {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: block;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,229,255,0.45), 0 0 26px rgba(255,0,199,0.28);
+}
+.hero-title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 12px 0 0;
+}
+.hero-buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+.hero-btn {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: cyan; color:#111; font-weight: 700;
+  border: none; cursor: pointer;
+}
+.hero-btn.secondary { background: transparent; color: #fff; border: 2px solid cyan; }
